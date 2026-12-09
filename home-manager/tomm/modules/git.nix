@@ -9,8 +9,7 @@
       enable = true;
       settings = {
         user = {
-          name = userVars.gitUsername;
-          inherit (userVars) email;
+          inherit (userVars.github) name email;
           signingKey = "${config.home.homeDirectory}/.ssh/github.pub";
         };
         alias = {

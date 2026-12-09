@@ -34,12 +34,6 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # This file is ignored by .gitignore, so this is the only way to use it without exposing it
-    secrets = {
-      url = "/etc/nixos/home-manager/tomm/secrets.nix";
-      flake = false;
-    };
   };
 
   outputs = {
@@ -49,11 +43,10 @@
   } @ inputs: let
     userVars = {
       username = "tomm";
-      gitUsername = "TomAintAround";
-      email = let
-        secrets = import inputs.secrets;
-      in
-        secrets.email;
+      github = {
+        name = "TomAintAround";
+        email = "93553698+TomAintAround@users.noreply.github.com";
+      };
     };
     system = "x86_64-linux";
     pkgs = import nixpkgs {
