@@ -223,11 +223,11 @@
         Unit.ConditionEnvironment = lib.mkDefault checkWayland;
         Service.ExecCondition = checkWM;
       };
-      hypridle = lib.mkIf config.services.flameshot.enable {
+      hypridle = lib.mkIf config.services.hypridle.enable {
         Unit.ConditionEnvironment = lib.mkDefault checkWayland;
         Service.ExecCondition = checkWM;
       };
-      hyprsunset = lib.mkIf config.services.flameshot.enable {
+      hyprsunset = lib.mkIf config.services.hyprsunset.enable {
         Unit.ConditionEnvironment = lib.mkDefault checkWayland;
         Service.ExecCondition = checkWM;
       };
