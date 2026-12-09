@@ -4,6 +4,9 @@
   inputs = {
     nixpkgs.url = "github:NixOs/nixpkgs/nixos-unstable";
 
+    # TODO: remove this when not needed
+    upToDate.url = "github:NixOs/nixpkgs/nixos-unstable";
+
     #TODO: remove this when not needed
     helium = {
       url = "github:oxcl/nix-flake-helium-browser";
@@ -38,6 +41,7 @@
 
   outputs = {
     nixpkgs,
+    upToDate,
     home-manager,
     ...
   } @ inputs: let
@@ -51,10 +55,15 @@
     system = "x86_64-linux";
     pkgs = import nixpkgs {
       inherit system;
-      config.allowUnfree = true;
       overlays = [(import ./overlays)];
     };
-    extraSpecialArgs = {inherit inputs system userVars;};
+
+    pkgsUpToDate = import upToDate {
+      inherit system;
+      config.allowUnfree = true;
+    };
+
+    extraSpecialArgs = {inherit pkgsUpToDate inputs system userVars;};
 
     mkHome = initialModule:
       home-manager.lib.homeManagerConfiguration {

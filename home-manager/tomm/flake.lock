@@ -104,21 +104,8 @@
         "home-manager": "home-manager",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs",
-        "secrets": "secrets",
-        "sops-nix": "sops-nix"
-      }
-    },
-    "secrets": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1768079413,
-        "narHash": "sha256-CQp7lYz9+jr9C9kRr8hAo7TDOOBLmjtJISg6QSjtmLg=",
-        "path": "/etc/nixos/home-manager/tomm/secrets.nix",
-        "type": "path"
-      },
-      "original": {
-        "path": "/etc/nixos/home-manager/tomm/secrets.nix",
-        "type": "path"
+        "sops-nix": "sops-nix",
+        "upToDate": "upToDate"
       }
     },
     "sops-nix": {
@@ -138,6 +125,22 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
+        "type": "github"
+      }
+    },
+    "upToDate": {
+      "locked": {
+        "lastModified": 1796541329,
+        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
+        "owner": "NixOs",
+        "repo": "nixpkgs",
+        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOs",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
         "type": "github"
       }
     }
