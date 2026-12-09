@@ -77,7 +77,7 @@ in {
     };
 
     hyprland = {
-      #TODO: turn this on when i switch hyprland's config to lua
+      # TODO: turn this on when i switch hyprland's config to lua
       enable = false;
       inherit accent flavor;
     };
@@ -269,7 +269,7 @@ in {
 
   wayland.windowManager.hyprland.settings = lib.mkIf config.wayland.windowManager.hyprland.enable {
     general = {
-      #TODO: turn this on when i switch hyprland's config to lua
+      # TODO: turn this on when i switch hyprland's config to lua
 
       # "col.inactive_border" = "\$base \$overlay0 45deg";
       # "col.active_border" = "\$sky \$blue 45deg";

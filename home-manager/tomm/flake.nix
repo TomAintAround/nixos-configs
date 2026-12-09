@@ -7,7 +7,7 @@
     # TODO: remove this when not needed
     upToDate.url = "github:NixOs/nixpkgs/nixos-unstable";
 
-    #TODO: remove this when not needed
+    # TODO: remove this when not needed
     helium = {
       url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";
