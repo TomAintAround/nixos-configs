@@ -191,26 +191,6 @@
             else "SUPER, F14, exec,"
           }"
           "SUPER, F10, exec, ${pkgs.hyprpicker}/bin/hyprpicker -a"
-          "${
-            if config.programs.alacritty.enable
-            then "SUPER, F11, exec, ${pkgs.alacritty}/bin/alacritty --class music -e ncmpcpp"
-            else "SUPER, F14, exec,"
-          }"
-          "${
-            if config.programs.alacritty.enable
-            then "SUPER, F12, exec, ${pkgs.alacritty}/bin/alacritty --class btop -e btop"
-            else "SUPER, F14, exec,"
-          }"
-          "${
-            if config.programs.kitty.enable
-            then "SUPER, F11, exec, ${pkgs.kitty}/bin/kitty --app-id music ncmpcpp"
-            else "SUPER, F14, exec,"
-          }"
-          "${
-            if config.programs.kitty.enable
-            then "SUPER, F12, exec, ${pkgs.kitty}/bin/kitty --app-id btop btop"
-            else "SUPER, F14, exec,"
-          }"
           ",Print, exec, ${pkgs.flameshot.override {enableWlrSupport = true;}}/bin/flameshot gui"
 
           # Move focus
@@ -239,6 +219,19 @@
           "CTRL SHIFT, Insert, pass, class:^(com\.obsproject\.Studio)$"
           "CTRL SHIFT, Delete, pass, class:^(com\.obsproject\.Studio)$"
         ]
+        ++ (
+          if config.programs.alacritty.enable
+          then [
+            "SUPER, F11, exec, ${pkgs.alacritty}/bin/alacritty --class music -e ncmpcpp"
+            "SUPER, F12, exec, ${pkgs.alacritty}/bin/alacritty --class btop -e btop"
+          ]
+          else if config.programs.kitty.enable
+          then [
+            "SUPER, F11, exec, ${pkgs.kitty}/bin/kitty --app-id music ncmpcpp"
+            "SUPER, F12, exec, ${pkgs.kitty}/bin/kitty --app-id btop btop"
+          ]
+          else "SUPER, F14, exec,"
+        )
         ++ (
           builtins.concatLists (builtins.genList (
               i: let
