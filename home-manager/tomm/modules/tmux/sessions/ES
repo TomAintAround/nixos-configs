@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 SESSION_NAME="es"
-SESSION_PATH="$XDG_PROJECTS_DIR/University/es2026"
+SESSION_PATH="$XDG_PROJECTS_DIR/University/es2026/pl2"
 
 if ! tmux has-session -t $SESSION_NAME 2>/dev/null; then
 	tmux new-session -d -s $SESSION_NAME -n "editor" -c "$SESSION_PATH"
