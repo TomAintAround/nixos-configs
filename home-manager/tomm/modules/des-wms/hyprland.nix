@@ -183,13 +183,11 @@
           "SUPER, C, exec, ${pkgs.clipman}/bin/clipman pick -t rofi -T'-theme ${config.xdg.configHome}/rofi/clipboard.rasi'"
           "SUPER, Space, exec, ${pkgs.rofi}/bin/rofi -show drun -modi drun,window -theme ~/.config/rofi/launcher.rasi -show-icons -icon-theme Papirus-Dark"
           "SUPER, F1, exec, ${inputs.helium.packages.${system}.default}/bin/helium"
-          "SUPER, F2, exec, ${pkgs.vesktop}/bin/vesktop"
-          "SUPER, F3, exec, ${pkgs.obsidian}/bin/obsidian"
-          "SUPER, F4, exec, ${pkgs.thunderbird}/bin/thunderbird"
-          "SUPER, F5, exec, ${pkgs.newsflash}/bin/io.gitlab.news_flash.NewsFlash"
+          "SUPER, F2, exec, ${pkgs.thunderbird}/bin/thunderbird"
+          "SUPER, F3, exec, ${pkgs.vesktop}/bin/vesktop"
           "${
             if config.programs.lutris.enable
-            then "SUPER, F6, exec, ${pkgs.lutris}/bin/lutris"
+            then "SUPER, F4, exec, ${pkgs.lutris}/bin/lutris"
             else "SUPER, F14, exec,"
           }"
           "SUPER, F10, exec, ${pkgs.hyprpicker}/bin/hyprpicker -a"
