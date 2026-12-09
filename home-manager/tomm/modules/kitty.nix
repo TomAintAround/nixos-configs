@@ -4,7 +4,7 @@
     font = {
       name = "JetBrainsMono Nerd Font";
       package = pkgs.nerd-fonts.jetbrains-mono;
-      size = 13.0;
+      size = 12.0;
     };
     shellIntegration.enableFishIntegration = true;
     keybindings = {

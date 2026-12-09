@@ -10,7 +10,7 @@
       };
 
       font = {
-        size = 13.0;
+        size = 12.0;
         normal.family = "JetBrains Mono Nerd Font";
       };
 
