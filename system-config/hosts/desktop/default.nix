@@ -49,7 +49,6 @@
     ../../modules/users/root.nix
     ../../modules/users/tomm.nix
     ../../modules/virt
-    # ../../modules/ai.nix
   ];
 
   networking = {
