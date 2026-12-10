@@ -1,7 +1,7 @@
 {lib, ...}: {
   services.xserver.videoDrivers = lib.mkDefault ["amdgpu" "modesetting"];
 
-  nixpkgs.config.rocmSupport = true;
+  nixpkgs.config.rocmSupport = lib.mkDefault true;
 
   hardware = {
     amdgpu = {

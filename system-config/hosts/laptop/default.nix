@@ -60,6 +60,8 @@
 
   system.stateVersion = "25.11";
 
+  nixpkgs.config.rocmSupport = false;
+
   services.tlp.settings = {
     TLP_AUTO_SWITCH = 2;
 
