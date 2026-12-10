@@ -1,9 +1,13 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  config,
+  ...
+}: {
   programs.btop = {
     enable = true;
     package = pkgs.btop.override {
-      cudaSupport = true;
-      rocmSupport = true;
+      cudaSupport = config.nixpkgs.config.cudaSupport or false;
+      rocmSupport = config.nixpkgs.config.rocmSupport or false;
     };
 
     settings = {

@@ -50,4 +50,6 @@
   brightness.enable = false;
   openrazer.enable = true;
   openrgb.enable = true;
+
+  nixpkgs.config.cudaSupport = true;
 }
