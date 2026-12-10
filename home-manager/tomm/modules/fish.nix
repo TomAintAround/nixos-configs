@@ -46,7 +46,7 @@
           # Tmux
           set tmuxSession default
           if ! tmux has-session -t $tmuxSession 2>/dev/null
-          	tmux new-session -d -s $tmuxSession
+              tmux new-session -d -s $tmuxSession
           end
           tmux attach-session -t $tmuxSession 2>/dev/null
         ''
@@ -383,7 +383,7 @@
               set tmp (mktemp -t "yazi-cwd.XXXXXX")
               ${pkgs.yazi}/bin/yazi $argv --cwd-file=$tmp
               if read -z cwd <$tmp; and [ -n $cwd ]; and [ $cwd != $PWD ]
-              	cd -- $cwd
+                  cd -- $cwd
               end
               rm -f -- $tmp
             '';
