@@ -1,6 +1,8 @@
 {
   modulesPath,
   pkgs,
+  lib,
+  config,
   inputs,
   ...
 }: {
@@ -100,4 +102,6 @@
 
     DEVICES_TO_ENABLE_ON_LAN_DISCONNECT = "wifi wwan";
   };
+
+  environment.etc."maxCharge".text = lib.mkIf (config.services.tlp.settings.STOP_CHARGE_THRESH_BAT0 == 1) "80";
 }

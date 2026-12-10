@@ -313,18 +313,16 @@
               command -v upower >/dev/null || exit 1
 
               batteryInfo=$(upower -b)
-              percentage=$(grep percentage <<<"$batteryInfo" | awk '{print $2}' | tr -d '%')
+              batteryMaxCharge=$(cat /etc/maxCharge)
+              fakePercentage=$(grep percentage <<<"$batteryInfo" | awk '{print $2}' | tr -d '%')
+              percentage=$((fakePercentage * 100 / batteryMaxCharge))
               state=$(grep state <<<"$batteryInfo" | awk '{print $2}')
-
-              isCharging() {
-              	[[ "$state" == "charging" ]]
-              }
 
               iconsDischarging=(󰁺 󰁻 󰁼 󰁽 󰁾 󰁿 󰂀 󰂁 󰂂 󰁹)
               iconsCharging=(󰢜 󰂆 󰂇 󰂈 󰢝 󰂉 󰢞 󰂊 󰂋 󰂅)
-              index=$(( percentage / 10 ))
+              index=$(( percentage / ''${#iconsDischarging[@]} ))
               (( index > 9 )) && index=9
-              if isCharging; then
+              if [[ "$state" == "charging" ]]; then
               	icon=''${iconsCharging[index]}
               else
               	icon=''${iconsDischarging[index]}
