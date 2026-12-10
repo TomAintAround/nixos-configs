@@ -68,6 +68,8 @@
       allowedUDPPortRanges = [kdeConnectPorts];
     };
   };
+
   system.stateVersion = "25.11";
+
   boot.kernelPackages = pkgs.linuxPackages_zen;
 }

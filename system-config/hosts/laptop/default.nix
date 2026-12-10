@@ -57,7 +57,9 @@
       allowedUDPPortRanges = [kdeConnectPorts];
     };
   };
+
   system.stateVersion = "25.11";
+
   services.tlp.settings = {
     TLP_AUTO_SWITCH = 2;
 
