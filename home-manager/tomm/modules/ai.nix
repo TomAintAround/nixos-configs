@@ -3,6 +3,25 @@
 
   programs.opencode = {
     enable = true;
+    context = ''
+      # Global Coding Instructions
+
+      ## Web Research with Exa
+
+      Use the Exa MCP server whenever external web research is useful.
+
+      - Search for current documentation, libraries, frameworks,
+        APIs, and technical solutions.
+      - Prefer official documentation and primary sources.
+      - Search the web when information may be outdated
+        or version-dependent.
+      - Verify important technical claims against multiple
+        sources when appropriate.
+      - Include source URLs when explaining findings.
+      - Do not invent search results or citations.
+      - For coding tasks, use web research to verify unfamiliar
+        APIs and current best practices before implementing.
+    '';
   };
 
   xdg.configFile = {
@@ -85,6 +104,14 @@
                   }
                 ]
               }
+            }
+          }
+        }
+        "mcp": {
+          "servers": {
+            "exa": {
+              "type": "remote",
+              "url": "https://mcp.exa.ai/mcp"
             }
           }
         }
