@@ -121,6 +121,11 @@ in {
       inherit flavor;
     };
 
+    opencode = {
+      enable = true;
+      inherit flavor;
+    };
+
     thunderbird = {
       enable = true;
       inherit accent flavor;

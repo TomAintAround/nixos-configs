@@ -61,6 +61,8 @@
         (
           final: prev: let
             updatedPackages = [
+              "ollama"
+              "opencode"
               "stremio-nix-shell"
             ];
           in

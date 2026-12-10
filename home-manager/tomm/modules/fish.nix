@@ -30,6 +30,9 @@
       bind ctrl-g 'commandline -f kill-whole-line && ${pkgs.lazygit}/bin/lazygit && commandline -f execute'
       bind -M insert ctrl-g 'commandline -f kill-whole-line && ${pkgs.lazygit}/bin/lazygit && commandline -f execute'
       bind -M visual ctrl-g 'commandline -f kill-whole-line && ${pkgs.lazygit}/bin/lazygit && commandline -f execute'
+      bind ctrl-o 'commandline -f kill-whole-line && ${pkgs.opencode}/bin/opencode && commandline -f execute'
+      bind -M insert ctrl-o 'commandline -f kill-whole-line && ${pkgs.opencode}/bin/opencode && commandline -f execute'
+      bind -M visual ctrl-o 'commandline -f kill-whole-line && ${pkgs.opencode}/bin/opencode && commandline -f execute'
       bind alt-a 'fish_commandline_prepend checkArgs'
       bind -M insert alt-a 'fish_commandline_prepend checkArgs'
       bind -M visual alt-a 'fish_commandline_prepend checkArgs'
@@ -68,6 +71,10 @@
     #   lazygit = {
     #     name = "ctrl-g";
     #     command = "commandline -f kill-whole-line && ${pkgs.lazygit}/bin/lazygit && commandline -f execute";
+    #   };
+    #   opencode = {
+    #     name = "ctrl-o";
+    #     command = "commandline -f kill-whole-line && ${pkgs.opencode}/bin/opencode && commandline -f execute";
     #   };
     #   checkArgs = {
     #     name = "alt-a";
