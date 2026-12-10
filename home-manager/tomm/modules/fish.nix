@@ -18,18 +18,18 @@
       set fish_cursor_visual block
 
       # Keybindings
-      bind \cf 'commandline -f kill-whole-line && $FILE_MANAGER && commandline -f execute'
-      bind -M insert \cf 'commandline -f kill-whole-line && $FILE_MANAGER && commandline -f execute'
-      bind -M visual \cf 'commandline -f kill-whole-line && $FILE_MANAGER && commandline -f execute'
-      bind \ce 'commandline -f kill-whole-line && $EDITOR . && commandline -f execute'
-      bind -M insert \ce 'commandline -f kill-whole-line && $EDITOR . && commandline -f execute'
-      bind -M visual \ce 'commandline -f kill-whole-line && $EDITOR . && commandline -f execute'
-      bind \cp 'commandline -f kill-whole-line && packMgr . && commandline -f execute'
-      bind -M insert \cp 'commandline -f kill-whole-line && packMgr . && commandline -f execute'
-      bind -M visual \cp 'commandline -f kill-whole-line && packMgr . && commandline -f execute'
-      bind \cg 'commandline -f kill-whole-line && ${pkgs.lazygit}/bin/lazygit && commandline -f execute'
-      bind -M insert \cg 'commandline -f kill-whole-line && ${pkgs.lazygit}/bin/lazygit && commandline -f execute'
-      bind -M visual \cg 'commandline -f kill-whole-line && ${pkgs.lazygit}/bin/lazygit && commandline -f execute'
+      bind ctrl-f 'commandline -f kill-whole-line && $FILE_MANAGER && commandline -f execute'
+      bind -M insert ctrl-f 'commandline -f kill-whole-line && $FILE_MANAGER && commandline -f execute'
+      bind -M visual ctrl-f 'commandline -f kill-whole-line && $FILE_MANAGER && commandline -f execute'
+      bind ctrl-e 'commandline -f kill-whole-line && $EDITOR . && commandline -f execute'
+      bind -M insert ctrl-e 'commandline -f kill-whole-line && $EDITOR . && commandline -f execute'
+      bind -M visual ctrl-e 'commandline -f kill-whole-line && $EDITOR . && commandline -f execute'
+      bind ctrl-p 'commandline -f kill-whole-line && packMgr . && commandline -f execute'
+      bind -M insert ctrl-p 'commandline -f kill-whole-line && packMgr . && commandline -f execute'
+      bind -M visual ctrl-p 'commandline -f kill-whole-line && packMgr . && commandline -f execute'
+      bind ctrl-g 'commandline -f kill-whole-line && ${pkgs.lazygit}/bin/lazygit && commandline -f execute'
+      bind -M insert ctrl-g 'commandline -f kill-whole-line && ${pkgs.lazygit}/bin/lazygit && commandline -f execute'
+      bind -M visual ctrl-g 'commandline -f kill-whole-line && ${pkgs.lazygit}/bin/lazygit && commandline -f execute'
       bind alt-a 'fish_commandline_prepend checkArgs'
       bind -M insert alt-a 'fish_commandline_prepend checkArgs'
       bind -M visual alt-a 'fish_commandline_prepend checkArgs'
@@ -54,19 +54,19 @@
     # TODO: add when possible
     # binds = {
     #   fileManager = {
-    #     name = "\\cf";
+    #     name = "ctrl-f";
     #     command = "commandline -f kill-whole-line && $FILE_MANAGER && commandline -f execute";
     #   };
     #   editor = {
-    #     name = "\\ce";
+    #     name = "ctrl-e";
     #     command = "commandline -f kill-whole-line && $EDITOR && commandline -f execute";
     #   };
     #   packMgr = {
-    #     name = "\\cp";
+    #     name = "ctrl-p";
     #     command = "commandline -f kill-whole-line && packMgr && commandline -f execute";
     #   };
     #   lazygit = {
-    #     name = "\\cg";
+    #     name = "ctrl-g";
     #     command = "commandline -f kill-whole-line && ${pkgs.lazygit}/bin/lazygit && commandline -f execute";
     #   };
     #   checkArgs = {
