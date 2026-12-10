@@ -5,12 +5,12 @@ on:
     paths:
       - "**/*.nix"
       - "tests/**"
-      - "runTests.sh"
+      - "runTests.bash"
   pull_request:
     paths:
       - "**/*.nix"
       - "tests/**"
-      - "runTests.sh"
+      - "runTests.bash"
 
 jobs:
   runTests:
@@ -28,7 +28,7 @@ jobs:
 
       - name: Run tests
         run: |
-          if bash ./runTests.sh; then
+          if bash ./runTests.bash; then
             echo "success=true" >> $GITHUB_OUTPUT
           else
               echo "success=false" >> $GITHUB_OUTPUT
