@@ -1,0 +1,26 @@
+{
+  "name": "TI2",
+  "path": "$XDG_DOCUMENTS_DIR/University/TI2",
+  "windows": [
+    {
+      "name": "editor",
+      "command": "$EDITOR ."
+    },
+    {
+      "name": "files",
+      "command": "$FILE_MANAGER ."
+    },
+    {
+      "name": "git",
+      "command": "lazygit"
+    },
+    {
+      "name": "ai",
+      "command": "opencode"
+    },
+    {
+      "name": "cli",
+      "command": null
+    }
+  ]
+}

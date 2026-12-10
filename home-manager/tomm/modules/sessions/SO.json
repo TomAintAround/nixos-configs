@@ -1,0 +1,26 @@
+{
+  "name": "SO",
+  "path": "$XDG_DOCUMENTS_DIR/University/SO",
+  "windows": [
+    {
+      "name": "editor",
+      "command": "$EDITOR ."
+    },
+    {
+      "name": "files",
+      "command": "$FILE_MANAGER ."
+    },
+    {
+      "name": "git",
+      "command": "lazygit"
+    },
+    {
+      "name": "ai",
+      "command": "opencode"
+    },
+    {
+      "name": "cli",
+      "command": null
+    }
+  ]
+}

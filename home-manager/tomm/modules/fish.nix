@@ -42,7 +42,7 @@
         if config.programs.tmux.enable
         then ''
           # Tmux
-          set tmuxSession default
+          set tmuxSession Default
           if ! tmux has-session -t $tmuxSession 2>/dev/null
               tmux new-session -d -s $tmuxSession
           end

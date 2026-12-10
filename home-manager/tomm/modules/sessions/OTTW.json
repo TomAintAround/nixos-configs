@@ -1,0 +1,26 @@
+{
+  "name": "OTTW",
+  "path": "$XDG_CONFIG_HOME/quickshell",
+  "windows": [
+    {
+      "name": "editor",
+      "command": "$EDITOR ."
+    },
+    {
+      "name": "files",
+      "command": "$FILE_MANAGER ."
+    },
+    {
+      "name": "git",
+      "command": "lazygit"
+    },
+    {
+      "name": "ai",
+      "command": "opencode"
+    },
+    {
+      "name": "cli",
+      "command": null
+    }
+  ]
+}

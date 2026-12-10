@@ -1,0 +1,26 @@
+{
+  "name": "ES",
+  "path": "$XDG_PROJECTS_DIR/University/es2026/pl2",
+  "windows": [
+    {
+      "name": "editor",
+      "command": "$EDITOR ."
+    },
+    {
+      "name": "files",
+      "command": "$FILE_MANAGER ."
+    },
+    {
+      "name": "git",
+      "command": "lazygit"
+    },
+    {
+      "name": "ai",
+      "command": "opencode"
+    },
+    {
+      "name": "cli",
+      "command": null
+    }
+  ]
+}

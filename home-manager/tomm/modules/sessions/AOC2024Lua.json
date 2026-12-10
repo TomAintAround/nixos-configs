@@ -1,0 +1,26 @@
+{
+  "name": "AOC2024Lua",
+  "path": "$XDG_PROJECTS_DIR/Personal/adventOfCode2024-Lua",
+  "windows": [
+    {
+      "name": "editor",
+      "command": "$EDITOR ."
+    },
+    {
+      "name": "files",
+      "command": "$FILE_MANAGER ."
+    },
+    {
+      "name": "git",
+      "command": "lazygit"
+    },
+    {
+      "name": "ai",
+      "command": "opencode"
+    },
+    {
+      "name": "cli",
+      "command": null
+    }
+  ]
+}

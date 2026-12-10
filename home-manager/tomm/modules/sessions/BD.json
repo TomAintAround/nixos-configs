@@ -1,0 +1,26 @@
+{
+  "name": "BD",
+  "path": "$XDG_DOCUMENTS_DIR/University/BD",
+  "windows": [
+    {
+      "name": "editor",
+      "command": "$EDITOR ."
+    },
+    {
+      "name": "files",
+      "command": "$FILE_MANAGER ."
+    },
+    {
+      "name": "git",
+      "command": "lazygit"
+    },
+    {
+      "name": "ai",
+      "command": "opencode"
+    },
+    {
+      "name": "cli",
+      "command": "./startServer"
+    }
+  ]
+}

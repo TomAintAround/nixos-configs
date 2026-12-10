@@ -16,7 +16,6 @@
     ./des-wms/hyprland.nix
     ./mpv
     ./themes
-    ./tmux
     ./yazi
     # ./alacritty.nix
     ./btop.nix
@@ -30,6 +29,7 @@
     ./music.nix
     ./neovim.nix
     ./scripts.nix
+    ./tmux.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
