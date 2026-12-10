@@ -18,24 +18,22 @@
       set fish_cursor_visual block
 
       # Keybindings
-      bind ctrl-f 'commandline -f kill-whole-line && $FILE_MANAGER && commandline -f execute'
-      bind -M insert ctrl-f 'commandline -f kill-whole-line && $FILE_MANAGER && commandline -f execute'
-      bind -M visual ctrl-f 'commandline -f kill-whole-line && $FILE_MANAGER && commandline -f execute'
-      bind ctrl-e 'commandline -f kill-whole-line && $EDITOR . && commandline -f execute'
-      bind -M insert ctrl-e 'commandline -f kill-whole-line && $EDITOR . && commandline -f execute'
-      bind -M visual ctrl-e 'commandline -f kill-whole-line && $EDITOR . && commandline -f execute'
-      bind ctrl-p 'commandline -f kill-whole-line && packMgr . && commandline -f execute'
-      bind -M insert ctrl-p 'commandline -f kill-whole-line && packMgr . && commandline -f execute'
-      bind -M visual ctrl-p 'commandline -f kill-whole-line && packMgr . && commandline -f execute'
-      bind ctrl-g 'commandline -f kill-whole-line && ${pkgs.lazygit}/bin/lazygit && commandline -f execute'
-      bind -M insert ctrl-g 'commandline -f kill-whole-line && ${pkgs.lazygit}/bin/lazygit && commandline -f execute'
-      bind -M visual ctrl-g 'commandline -f kill-whole-line && ${pkgs.lazygit}/bin/lazygit && commandline -f execute'
-      bind ctrl-o 'commandline -f kill-whole-line && ${pkgs.opencode}/bin/opencode && commandline -f execute'
-      bind -M insert ctrl-o 'commandline -f kill-whole-line && ${pkgs.opencode}/bin/opencode && commandline -f execute'
-      bind -M visual ctrl-o 'commandline -f kill-whole-line && ${pkgs.opencode}/bin/opencode && commandline -f execute'
-      bind alt-a 'fish_commandline_prepend checkArgs'
-      bind -M insert alt-a 'fish_commandline_prepend checkArgs'
-      bind -M visual alt-a 'fish_commandline_prepend checkArgs'
+      function createKeybind
+          set -l keybind $argv[1]
+          set -l command $argv[2]
+
+          for mode in (bind --list-modes)
+              bind -M $mode $keybind $command
+          end
+      end
+
+      set -l prefix "commandline -f kill-whole-line;"
+      createKeybind \cf "$prefix $FILE_MANAGER"
+      createKeybind \ce "$prefix $EDITOR ."
+      createKeybind \cp "$prefix packMgr"
+      createKeybind \cg "$prefix ${pkgs.lazygit}/bin/lazygit"
+      createKeybind \co "$prefix ${pkgs.opencode}/bin/opencode"
+      createKeybind \ea "fish_commandline_prepend checkArgs"
 
       # Done Plugin
       set -a __done_exclude '^pgrep'
@@ -55,26 +53,28 @@
     '';
 
     # TODO: add when possible
-    # binds = {
+    # binds = let
+    #   prefix = "commandline -f kill-whole-line;";
+    # in {
     #   fileManager = {
     #     name = "ctrl-f";
-    #     command = "commandline -f kill-whole-line && $FILE_MANAGER && commandline -f execute";
+    #     command = "${prefix} $FILE_MANAGER";
     #   };
     #   editor = {
     #     name = "ctrl-e";
-    #     command = "commandline -f kill-whole-line && $EDITOR && commandline -f execute";
+    #     command = "${prefix} $EDITOR";
     #   };
     #   packMgr = {
     #     name = "ctrl-p";
-    #     command = "commandline -f kill-whole-line && packMgr && commandline -f execute";
+    #     command = "${prefix} packMgr";
     #   };
     #   lazygit = {
     #     name = "ctrl-g";
-    #     command = "commandline -f kill-whole-line && ${pkgs.lazygit}/bin/lazygit && commandline -f execute";
+    #     command = "${prefix} ${pkgs.lazygit}/bin/lazygit";
     #   };
     #   opencode = {
     #     name = "ctrl-o";
-    #     command = "commandline -f kill-whole-line && ${pkgs.opencode}/bin/opencode && commandline -f execute";
+    #     command = "${prefix} ${pkgs.opencode}/bin/opencode";
     #   };
     #   checkArgs = {
     #     name = "alt-a";
