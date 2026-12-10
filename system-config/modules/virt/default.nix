@@ -43,14 +43,14 @@
         mkdir -p $libvirtPath/bin
         mkdir -p $libvirtPath/vgabios
 
-        ln -sf $systemConfig/modules/virt/qemu $libvirtPath/hooks/qemu
-        ln -sf $systemConfig/modules/virt/vfio-startup.sh $libvirtPath/bin/vfio-startup.sh
-        ln -sf $systemConfig/modules/virt/vfio-teardown.sh $libvirtPath/bin/vfio-teardown.sh
+        ln -sf $systemConfig/modules/virt/qemu.bash $libvirtPath/hooks/qemu.bash
+        ln -sf $systemConfig/modules/virt/vfio-startup.bash $libvirtPath/bin/vfio-startup.sh
+        ln -sf $systemConfig/modules/virt/vfio-teardown.bash $libvirtPath/bin/vfio-teardown.sh
         ln -sf $systemConfig/hosts/${config.networking.hostName}/patched.rom $libvirtPath/vgabios/patched.rom
 
-        chmod +x $libvirtPath/hooks/qemu
-        chmod +x $libvirtPath/bin/vfio-startup.sh
-        chmod +x $libvirtPath/bin/vfio-teardown.sh
+        chmod +x $libvirtPath/hooks/qemu.bash
+        chmod +x $libvirtPath/bin/vfio-startup.bash
+        chmod +x $libvirtPath/bin/vfio-teardown.bash
 
         ln -sf ${pkgs.pciutils}/bin/lspci $libvirtPath/bin/lspci
         ln -sf ${pkgs.gawk}/bin/gawk $libvirtPath/bin/awk

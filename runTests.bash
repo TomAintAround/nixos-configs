@@ -4,7 +4,7 @@ TESTS_DIR="./tests"
 EXIT_CODE=0
 
 printf "\033[0;36m-=-=-=-=-=-=-=-=-\033[0m\n"
-for test in "$TESTS_DIR"/*.sh; do
+for test in "$TESTS_DIR"/*.bash; do
 	[[ -f "$test" ]] || continue
 
 	printf "\033[0;33mRunning: %s\033[0m\n" "$test"
