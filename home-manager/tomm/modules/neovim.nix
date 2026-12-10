@@ -70,6 +70,7 @@
       yaml-language-server
       lemminx # xml
       cmake-language-server
+      docker-language-server
 
       # Formatters
       jq
@@ -81,6 +82,7 @@
       libxml2
       cmake-format
       sql-formatter
+      dockerfmt
 
       # Debuggers
       # bashdb
