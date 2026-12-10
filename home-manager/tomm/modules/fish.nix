@@ -18,12 +18,12 @@
       set fish_cursor_visual block
 
       # Keybindings
-      bind ctrl-f 'commandline -f kill-whole-line && $FILE_MANAGER && commandline -f execute'
-      bind -M insert ctrl-f 'commandline -f kill-whole-line && $FILE_MANAGER && commandline -f execute'
-      bind -M visual ctrl-f 'commandline -f kill-whole-line && $FILE_MANAGER && commandline -f execute'
-      bind ctrl-e 'commandline -f kill-whole-line && $EDITOR . && commandline -f execute'
-      bind -M insert ctrl-e 'commandline -f kill-whole-line && $EDITOR . && commandline -f execute'
-      bind -M visual ctrl-e 'commandline -f kill-whole-line && $EDITOR . && commandline -f execute'
+      bind ctrl-f 'commandline -f kill-whole-line && "$FILE_MANAGER" && commandline -f execute'
+      bind -M insert ctrl-f 'commandline -f kill-whole-line && "$FILE_MANAGER" && commandline -f execute'
+      bind -M visual ctrl-f 'commandline -f kill-whole-line && "$FILE_MANAGER" && commandline -f execute'
+      bind ctrl-e 'commandline -f kill-whole-line && "$EDITOR" . && commandline -f execute'
+      bind -M insert ctrl-e 'commandline -f kill-whole-line && "$EDITOR" . && commandline -f execute'
+      bind -M visual ctrl-e 'commandline -f kill-whole-line && "$EDITOR" . && commandline -f execute'
       bind ctrl-p 'commandline -f kill-whole-line && packMgr . && commandline -f execute'
       bind -M insert ctrl-p 'commandline -f kill-whole-line && packMgr . && commandline -f execute'
       bind -M visual ctrl-p 'commandline -f kill-whole-line && packMgr . && commandline -f execute'
@@ -42,10 +42,10 @@
         then ''
           # Tmux
           set tmuxSession default
-          if ! tmux has-session -t $tmuxSession 2>/dev/null
-          	tmux new-session -d -s $tmuxSession
+          if ! tmux has-session -t "$tmuxSession" 2>/dev/null
+          	tmux new-session -d -s "$tmuxSession"
           end
-          tmux attach-session -t $tmuxSession 2>/dev/null
+          tmux attach-session -t "$tmuxSession" 2>/dev/null
         ''
         else "# Tmux is disabled"
       }
@@ -55,11 +55,11 @@
     # binds = {
     #   fileManager = {
     #     name = "ctrl-f";
-    #     command = "commandline -f kill-whole-line && $FILE_MANAGER && commandline -f execute";
+    #     command = "commandline -f kill-whole-line && "$FILE_MANAGER" && commandline -f execute";
     #   };
     #   editor = {
     #     name = "ctrl-e";
-    #     command = "commandline -f kill-whole-line && $EDITOR && commandline -f execute";
+    #     command = "commandline -f kill-whole-line && "$EDITOR" && commandline -f execute";
     #   };
     #   packMgr = {
     #     name = "ctrl-p";
@@ -101,13 +101,13 @@
         arduino-eject = {
           description = "Compile and upload arduino file into Arduino and open the serial monitor";
           body = ''
-            set file $argv[1]
-            set usb $argv[2]
-            set fqbn $argv[3]
+            set file "$argv"[1]
+            set usb "$argv"[2]
+            set fqbn "$argv"[3]
 
-            arduino-cli compile --fqbn $fqbn $file
-            and arduino-cli upload -p $usb --fqbn $fqbn $file
-            and arduino-cli monitor -p $usb --fqbn $fqbn
+            arduino-cli compile --fqbn "$fqbn" "$file"
+            and arduino-cli upload -p "$usb" --fqbn "$fqbn" "$file"
+            and arduino-cli monitor -p "$usb" --fqbn "$fqbn"
           '';
         };
 
@@ -124,64 +124,64 @@
 
         flatcountapp = {
           description = "Counts how many flatpak apps there are";
-          body = "printf '\n\\033[36;1m[󰋼 INFO]\\033[0m You have '(${pkgs.flatpak}/bin/flatpak list --app | count)' flatpak applications\n' $argv";
+          body = "printf '\n\\033[36;1m[󰋼 INFO]\\033[0m You have '(${pkgs.flatpak}/bin/flatpak list --app | count)' flatpak applications\n' \"$argv\"";
         };
 
         flatcount = {
           description = "Counts how many flatpaks there are";
-          body = "printf '\n\\033[36;1m[󰋼 INFO]\\033[0m You have '$(${pkgs.flatpak}/bin/flatpak list | count)' flatpaks\n' $argv";
+          body = "printf '\n\\033[36;1m[󰋼 INFO]\\033[0m You have '$(${pkgs.flatpak}/bin/flatpak list | count)' flatpaks\n' \"$argv\"";
         };
 
         flatcountrun = {
           description = "Counts how many flatpak runtimes there are";
-          body = "printf '\n\\033[36;1m[󰋼 INFO]\\033[0m You have '$(${pkgs.flatpak}/bin/flatpak list --runtime | count)' flatpak runtimes\n' $argv";
+          body = "printf '\n\\033[36;1m[󰋼 INFO]\\033[0m You have '$(${pkgs.flatpak}/bin/flatpak list --runtime | count)' flatpak runtimes\n' \"$argv\"";
         };
 
         flatinfo = {
           description = "Prints info about a flatpak";
           wraps = "${pkgs.flatpak}/bin/flatpak info";
-          body = "${pkgs.flatpak}/bin/flatpak info $argv";
+          body = "${pkgs.flatpak}/bin/flatpak info \"$argv\"";
         };
 
         flatins = {
           description = "Installs a flatpak";
           wraps = "${pkgs.flatpak}/bin/flatpak install flathub";
-          body = "${pkgs.flatpak}/bin/flatpak install flathub $argv";
+          body = "${pkgs.flatpak}/bin/flatpak install flathub \"$argv\"";
         };
 
         flatkill = {
           description = "Kills a flatpak";
           wraps = "${pkgs.flatpak}/bin/flatpak kill";
-          body = "${pkgs.flatpak}/bin/flatpak kill $argv";
+          body = "${pkgs.flatpak}/bin/flatpak kill \"$argv\"";
         };
 
         flatlist = {
           description = "Searches for an installed flatpak";
-          body = "${pkgs.flatpak}/bin/flatpak list $argv";
+          body = "${pkgs.flatpak}/bin/flatpak list \"$argv\"";
         };
 
         flatrem = {
           description = "Uninstalls a flatpak";
           wraps = "${pkgs.flatpak}/bin/flatpak uninstall";
-          body = "${pkgs.flatpak}/bin/flatpak uninstall $argv";
+          body = "${pkgs.flatpak}/bin/flatpak uninstall \"$argv\"";
         };
 
         flatrun = {
           description = "Runs a flatpak";
           wraps = "${pkgs.flatpak}/bin/flatpak run";
-          body = "${pkgs.flatpak}/bin/flatpak run $argv";
+          body = "${pkgs.flatpak}/bin/flatpak run \"$argv\"";
         };
 
         flatsear = {
           description = "Searches for a flatpak";
           wraps = "${pkgs.flatpak}/bin/flatpak search";
-          body = "${pkgs.flatpak}/bin/flatpak search $argv";
+          body = "${pkgs.flatpak}/bin/flatpak search \"$argv\"";
         };
 
         flatup = {
           description = "Update flatpaks";
           wraps = "${pkgs.flatpak}/bin/flatpak update";
-          body = "${pkgs.flatpak}/bin/flatpak update $argv";
+          body = "${pkgs.flatpak}/bin/flatpak update \"$argv\"";
         };
 
         packMgr = {
@@ -191,7 +191,7 @@
             set -g systemFlake /etc/nixos/system-config
 
             function fzfSelect
-                command printf "%s\n" $argv | command ${pkgs.fzf}/bin/fzf \
+                command printf "%s\n" "$argv" | command ${pkgs.fzf}/bin/fzf \
                     --preview "" \
                     --tmux right,30
             end
@@ -225,8 +225,8 @@
                 end
 
                 set -l list Rebuild "Rebuild and upgrade" Search Clean Cancel
-                set -l selection (fzfSelect $list)
-                packMgr $argv $selection
+                set -l selection (fzfSelect "$list")
+                packMgr "$argv" "$selection"
             end
 
             function homeManager
@@ -247,8 +247,8 @@
                 end
 
                 set -l list Rebuild "Rebuild and upgrade" Cancel
-                set -l selection (fzfSelect $list)
-                packMgr $argv $selection
+                set -l selection (fzfSelect "$list")
+                packMgr "$argv" "$selection"
             end
 
             function flatpak
@@ -338,22 +338,22 @@
                     Run \
                     Search \
                     Cancel
-                set -l selection (fzfSelect $list)
-                packMgr $argv $selection
+                set -l selection (fzfSelect "$list")
+                packMgr "$argv" "$selection"
             end
 
             if test "$argv[1]" = NixOS
-            	nixOS $argv
+            	nixOS "$argv"
             	return 0
             end
 
             if test "$argv[1]" = Home-Manager
-            	homeManager $argv
+            	homeManager "$argv"
             	return 0
             end
 
             if test "$argv[1]" = Flatpak
-            	flatpak $argv
+            	flatpak "$argv"
             	return 0
             end
 
@@ -362,8 +362,8 @@
             end
 
             set -l initialList NixOS Home-Manager Flatpak Cancel
-            set -l selection (fzfSelect $initialList)
-            packMgr $selection
+            set -l selection (fzfSelect "$initialList")
+            packMgr "$selection"
           '';
         };
       }
@@ -374,7 +374,7 @@
             description = "Open yazi and change directory";
             body = ''
               set tmp (mktemp -t "yazi-cwd.XXXXXX")
-              ${pkgs.yazi}/bin/yazi $argv --cwd-file="$tmp"
+              ${pkgs.yazi}/bin/yazi "$argv" --cwd-file="$tmp"
               if read -z cwd <"$tmp"; and [ -n "$cwd" ]; and [ "$cwd" != "$PWD" ]
               	cd -- "$cwd"
               end
@@ -391,7 +391,7 @@
       checkArgs.body = ''
         function checkArgsComplete
             set -l tokens (commandline -xpc)
-            set -l cmd $tokens[2]
+            set -l cmd "$tokens[2]"
 
             if test -n "$cmd"
                 complete -C "$cmd "(commandline -ct)
