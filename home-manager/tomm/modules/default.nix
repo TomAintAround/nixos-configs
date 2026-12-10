@@ -32,6 +32,8 @@
     ./scripts.nix
   ];
 
+  nixpkgs.config.allowUnfree = true;
+
   nix.gc = {
     dates = "daily";
     automatic = true;
