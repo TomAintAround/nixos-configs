@@ -204,133 +204,71 @@
             end
 
             function nixOS
-                if test "$argv[2]" = Rebuild
-                    command ${pkgs.nh}/bin/nh os switch --ask "$systemFlake" --show-activation-logs
-                    commandline -f execute
-                    return 0
-                end
-
-                if test "$argv[2]" = "Rebuild and upgrade"
-                    command ${pkgs.nh}/bin/nh os switch --ask --update "$systemFlake" --show-activation-logs
-                    commandline -f execute
-                    return 0
-                end
-
-                if test "$argv[2]" = Search
-                    commandline "${pkgs.nh}/bin/nh search "
-                    return 0
-                end
-
-                if test "$argv[2]" = Clean
-                    command ${pkgs.nh}/bin/nh clean
-                    commandline -f execute
-                    return 0
-                end
-
-                if test "$argv[2]" = Cancel
-                    return 0
-                end
-
                 set -l list Rebuild "Rebuild and upgrade" Search Clean Cancel
-                set -l selection (fzfSelect "$list")
-                packMgr "$argv" "$selection"
+                set -l selection (fzfSelect $list)
+                if test -z "$selection"
+                    return 1
+                end
+
+                if test $selection = Rebuild
+                    ${pkgs.nh}/bin/nh os switch --ask $systemFlake --show-activation-logs
+                    commandline -f execute
+                    return 0
+                end
+
+                if test $selection = "Rebuild and upgrade"
+                    ${pkgs.nh}/bin/nh os switch --ask --update $systemFlake --show-activation-logs
+                    commandline -f execute
+                    return 0
+                end
+
+                if test $selection = Search
+                    commandline -r "${pkgs.nh}/bin/nh search "
+                    return 0
+                end
+
+                if test $selection = Clean
+                    ${pkgs.nh}/bin/nh clean all
+                    commandline -f execute
+                    return 0
+                end
+
+                if test $selection = Cancel
+                    return 0
+                end
             end
 
             function homeManager
-                if test "$argv[2]" = Rebuild
-                    command ${pkgs.nh}/bin/nh home switch --ask "$homeFlake" --show-activation-logs
+                set -l list Rebuild "Rebuild and upgrade" CLean Cancel
+                set -l selection (fzfSelect $list)
+                if test -z "$selection"
+                    return 1
+                end
+
+                if test $selection = Rebuild
+                    ${pkgs.nh}/bin/nh home switch --ask $homeFlake --show-activation-logs
                     commandline -f execute
                     return 0
                 end
 
-                if test "$argv[2]" = "Rebuild and upgrade"
-                    command ${pkgs.nh}/bin/nh home switch --ask --update "$homeFlake" --show-activation-logs
+                if test $selection = "Rebuild and upgrade"
+                    ${pkgs.nh}/bin/nh home switch --ask --update $homeFlake --show-activation-logs
                     commandline -f execute
                     return 0
                 end
 
-                if test "$argv[2]" = Cancel
+                if test $selection = Clean
+                    ${pkgs.nh}/bin/nh clean user
+                    commandline -f execute
                     return 0
                 end
 
-                set -l list Rebuild "Rebuild and upgrade" Cancel
-                set -l selection (fzfSelect "$list")
-                packMgr "$argv" "$selection"
+                if test $selection = Cancel
+                    return 0
+                end
             end
 
             function flatpak
-                if test "$argv[2]" = Update
-                    flatup
-                    commandline -f execute
-                    return 0
-                end
-
-                if test "$argv[2]" = Install
-                    commandline "flatins "
-                    return 0
-                end
-
-                if test "$argv[2]" = Clean
-                    # This one in particular needs to be done like this,
-                    # because the other way wouldn't let me press enter
-                    commandline flatclean
-                    and commandline -f execute
-                    return 0
-                end
-
-                if test "$argv[2]" = Count
-                    flatcount
-                    commandline -f execute
-                    return 0
-                end
-
-                if test "$argv[2]" = "Count apps"
-                    flatcountapp
-                    commandline -f execute
-                    return 0
-                end
-
-                if test "$argv[2]" = "Count runtimes"
-                    flatcountrun
-                    commandline -f execute
-                    return 0
-                end
-
-                if test "$argv[2]" = "Package information"
-                    commandline "flatinfo "
-                    return 0
-                end
-
-                if test "$argv[2]" = Kill
-                    commandline "flatkill "
-                    return 0
-                end
-
-                if test "$argv[2]" = List
-                    flatlist
-                    commandline -f execute
-                    return 0
-                end
-
-                if test "$argv[2]" = Uninstall
-                    commandline "flatrem "
-                    return 0
-                end
-
-                if test "$argv[2]" = Run
-                    commandline "flatrun "
-                    return 0
-                end
-
-                if test "$argv[2]" = Search
-                    commandline "flatsear "
-                    return 0
-                end
-
-                if test "$argv[2]" = Cancel
-                    return 0
-                end
-
                 set -l list \
                     Update \
                     Install \
@@ -345,32 +283,105 @@
                     Run \
                     Search \
                     Cancel
-                set -l selection (fzfSelect "$list")
-                packMgr "$argv" "$selection"
-            end
+                set -l selection (fzfSelect $list)
+                if test -z "$selection"
+                    return 1
+                end
 
-            if test "$argv[1]" = NixOS
-            	nixOS "$argv"
-            	return 0
-            end
+                if test $selection = Update
+                    flatup
+                    commandline -f execute
+                    return 0
+                end
 
-            if test "$argv[1]" = Home-Manager
-            	homeManager "$argv"
-            	return 0
-            end
+                if test $selection = Install
+                    commandline -r "flatins "
+                    return 0
+                end
 
-            if test "$argv[1]" = Flatpak
-            	flatpak "$argv"
-            	return 0
-            end
+                if test $selection = Clean
+                    commandline -f flatclean
+                    return 0
+                end
 
-            if test "$argv[1]" = Cancel
-            	return 0
+                if test $selection = Count
+                    flatcount
+                    commandline -f execute
+                    return 0
+                end
+
+                if test $selection = "Count apps"
+                    flatcountapp
+                    commandline -f execute
+                    return 0
+                end
+
+                if test $selection = "Count runtimes"
+                    flatcountrun
+                    commandline -f execute
+                    return 0
+                end
+
+                if test $selection = "Package information"
+                    commandline -r "flatinfo "
+                    return 0
+                end
+
+                if test $selection = Kill
+                    commandline -r "flatkill "
+                    return 0
+                end
+
+                if test $selection = List
+                    flatlist
+                    commandline -f execute
+                    return 0
+                end
+
+                if test $selection = Uninstall
+                    commandline -r "flatrem "
+                    return 0
+                end
+
+                if test $selection = Run
+                    commandline -r "flatrun "
+                    return 0
+                end
+
+                if test $selection = Search
+                    commandline -r "flatsear "
+                    return 0
+                end
+
+                if test $selection = Cancel
+                    return 0
+                end
             end
 
             set -l initialList NixOS Home-Manager Flatpak Cancel
-            set -l selection (fzfSelect "$initialList")
-            packMgr "$selection"
+            set -l selection (fzfSelect $initialList)
+            if test -z "$selection"
+                return 1
+            end
+
+            if test $selection = NixOS
+            	  nixOS
+                return $status
+            end
+
+            if test $selection = Home-Manager
+            	  homeManager
+                return $status
+            end
+
+            if test $selection = Flatpak
+            	  flatpak
+                return $status
+            end
+
+            if test $selection = Cancel
+                return 0
+            end
           '';
         };
       }
