@@ -55,7 +55,26 @@
     system = "x86_64-linux";
     pkgs = import nixpkgs {
       inherit system;
-      overlays = [(import ./overlays)];
+      overlays = [
+        (import ./overlays)
+
+        (
+          final: prev: let
+            updatedPackages = [
+              "stremio-nix-shell"
+            ];
+          in
+            builtins.listToAttrs (
+              map (
+                pkg: {
+                  name = pkg;
+                  value = pkgsUpToDate.${pkg};
+                }
+              )
+              updatedPackages
+            )
+        )
+      ];
     };
 
     pkgsUpToDate = import upToDate {
@@ -63,7 +82,7 @@
       config.allowUnfree = true;
     };
 
-    extraSpecialArgs = {inherit pkgsUpToDate inputs system userVars;};
+    extraSpecialArgs = {inherit inputs system userVars;};
 
     mkHome = initialModule:
       home-manager.lib.homeManagerConfiguration {

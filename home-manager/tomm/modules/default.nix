@@ -1,6 +1,5 @@
 {
   pkgs,
-  pkgsUpToDate,
   lib,
   config,
   inputs,
@@ -86,45 +85,44 @@
       ELECTRON_OZONE_PLATFORM_HINT = "auto";
     };
 
-    packages = with pkgs;
-      [
-        act
-        bitwarden-cli
-        bottles
-        cpu-x
-        exiftool
-        eza
-        ffmpeg-full
-        file
-        gimp
-        imagemagick
-        jq
-        killall
-        libnotify
-        libreoffice
-        libsecret
-        nh
-        nix-tree # View all package dependencies
-        nix-update
-        nurl # Query data from a Github repo
-        p7zip
-        parallel
-        popsicle
-        qbittorrent
-        ripdrag # Drag-and-drop for the terminal
-        ripgrep # Grep but better
-        seahorse # Secrets manager
-        sshfs
-        thunderbird
-        unar
-        unrar-wrapper # Extrach RAR files
-        unzip
-        vscode
-        wireguard-tools
-        wget
-        zip
-      ]
-      ++ [pkgsUpToDate.stremio-linux-shell];
+    packages = with pkgs; [
+      act
+      bitwarden-cli
+      bottles
+      cpu-x
+      exiftool
+      eza
+      ffmpeg-full
+      file
+      gimp
+      imagemagick
+      jq
+      killall
+      libnotify
+      libreoffice
+      libsecret
+      nh
+      nix-tree # View all package dependencies
+      nix-update
+      nurl # Query data from a Github repo
+      p7zip
+      parallel
+      popsicle
+      qbittorrent
+      ripdrag # Drag-and-drop for the terminal
+      ripgrep # Grep but better
+      seahorse # Secrets manager
+      sshfs
+      stremio-linux-shell
+      thunderbird
+      unar
+      unrar-wrapper # Extrach RAR files
+      unzip
+      vscode
+      wireguard-tools
+      wget
+      zip
+    ];
   };
 
   xdg = {
