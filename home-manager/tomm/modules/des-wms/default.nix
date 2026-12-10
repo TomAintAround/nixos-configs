@@ -201,12 +201,12 @@
   };
 
   systemd.user = let
-    checkWM = lib.getExe (pkgs.writeShellScriptBin "checkWM" ''
+    checkWM = pkgs.writeShellScript "checkWM" ''
       case "$XDG_CURRENT_DESKTOP" in
         none+awesome|Hyprland) exit 0 ;;
         *) echo "XDG_CURRENT_DESKTOP not allowed: $XDG_CURRENT_DESKTOP" >&2; exit 1 ;;
       esac
-    '');
+    '';
     checkWayland = "WAYLAND_DISPLAY";
   in {
     services = {
@@ -309,9 +309,7 @@
         }
         {
           text = let
-            script = pkgs.writeShellScriptBin "getBattery.bash" ''
-              #!/usr/bin/env bash
-
+            script = pkgs.writeShellScript "getBattery.bash" ''
               command -v upower >/dev/null || exit 1
 
               batteryInfo=$(upower -b)
@@ -334,7 +332,7 @@
 
               echo "$icon $percentage%"
             '';
-          in "cmd[update:1000] echo \"$(${lib.getExe script})\"";
+          in "cmd[update:1000] echo \"$(${script})\"";
           font_size = 16;
           font_family = config.gtk.font.name;
           halign = "right";

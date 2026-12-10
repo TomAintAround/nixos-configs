@@ -148,7 +148,7 @@
           "SUPER, F, fullscreen, 0"
           "SUPER SHIFT, F, fullscreen, 1"
           (let
-            changeLayout = pkgs.writeShellScriptBin "changeLayout.bash" ''
+            changeLayout = pkgs.writeShellScript "changeLayout.bash" ''
               ###################################################################################################################
               # https://github.com/arcolinux/arcolinux-hyprland/blob/main/etc/skel/.config/hypr/scripts/changeLayout (modified) #
               ###################################################################################################################
@@ -167,7 +167,7 @@
               *) ;;
               esac
             '';
-          in "SUPER, S, exec, ${lib.getExe changeLayout}")
+          in "SUPER, S, exec, ${changeLayout}")
 
           # Apps keybinds
           "${
