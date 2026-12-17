@@ -191,6 +191,18 @@
     nix-index.enable = true;
     nix-index-database.comma.enable = true;
 
+    ssh = {
+      enable = true;
+      
+      enableDefaultConfig = false;
+      settings."github.com" = {
+        Hostname = "github.com";
+        User = "git";
+        IdentityFile = "~/.ssh/github";
+        IdentitiesOnly = true;
+      };
+    };
+
     vesktop = {
       enable = true;
       settings = {
