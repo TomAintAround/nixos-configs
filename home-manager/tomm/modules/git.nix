@@ -38,17 +38,11 @@
         commit.gpgSign = true;
         core.pager = "${pkgs.delta}/bin/delta";
         diff.colorMoved = "default";
-        gpg = {
-          format = "ssh";
-          inherit (config.programs.git.settings.user) signingKey;
-        };
+        gpg.format = "ssh";
         init.defaultBranch = "main";
         interactive.diffFilter = "${pkgs.delta}/bin/delta --color-only";
         merge.conflictstyle = "diff3";
-        signing = {
-          key = config.programs.git.settings.user.signingKey;
-          signByDefault = true;
-        };
+        signing.signByDefault = true;
         safe.directory = ["/etc/nixos" "/etc/nixos/home-manager/tomm/modules/neovim"];
       };
     };
