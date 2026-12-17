@@ -43,7 +43,18 @@
     # ../../modules/ai.nix
   ];
 
-  networking.hostName = "laptop";
+  networking = {
+    hostName = "laptop";
+    firewall = let
+      kdeConnectPorts = {
+        from = 1714;
+        to = 1764;
+      };
+    in {
+      allowedTCPPortRanges = [kdeConnectPorts];
+      allowedUDPPortRanges = [kdeConnectPorts];
+    };
+  };
   system.stateVersion = "25.11";
   services.tlp.settings = {
     TLP_AUTO_SWITCH = 2;

@@ -63,18 +63,6 @@
 
   networking = {
     useDHCP = lib.mkDefault true;
-    firewall = let
-      kdeConnectPorts = {
-        from = 1714;
-        to = 1764;
-      };
-      cs2Port = 27015;
-    in {
-      allowedTCPPorts = [cs2Port];
-      allowedUDPPorts = [cs2Port];
-      allowedTCPPortRanges = [kdeConnectPorts];
-      allowedUDPPortRanges = [kdeConnectPorts];
-    };
     networkmanager = {
       enable = true;
       plugins = with pkgs; [

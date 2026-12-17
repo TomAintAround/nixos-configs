@@ -19,7 +19,14 @@
   };
 
   services = {
-    openssh.enable = true;
+    openssh = {
+      enable = true;
+      startWhenNeeded = true;
+      settings = {
+        PermitRootLogin = "no";
+        PasswordAuthentication = false;
+      };
+    };
     udisks2 = {
       enable = true;
       settings."mount_options.conf".defaults.umask = "0022";

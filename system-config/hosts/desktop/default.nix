@@ -52,7 +52,22 @@
     # ../../modules/ai.nix
   ];
 
-  networking.hostName = "desktop";
+  networking = {
+    hostName = "desktop";
+    firewall = let
+      kdeConnectPorts = {
+        from = 1714;
+        to = 1764;
+      };
+      minecraftPort = 25565;
+      cs2Port = 27015;
+    in {
+      allowedTCPPorts = [minecraftPort cs2Port];
+      allowedUDPPorts = [minecraftPort cs2Port];
+      allowedTCPPortRanges = [kdeConnectPorts];
+      allowedUDPPortRanges = [kdeConnectPorts];
+    };
+  };
   system.stateVersion = "25.11";
   boot.kernelPackages = pkgs.linuxPackages_zen;
 }
