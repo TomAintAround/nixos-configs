@@ -113,12 +113,12 @@
         }
 
         if [[ "''${1:-}" != "dontMove" ]]; then
-          rm -rf "''${lastBackupDir:?}"/*
+          sudo rm -rf "''${lastBackupDir:?}"/*
           if [ "$(ls -A "$currentBackupDir")" ]; then
-            mv "$currentBackupDir"/* "$lastBackupDir"
+            sudo mv "$currentBackupDir"/* "$lastBackupDir"
           fi
         else
-        	rm -rf "''${currentBackupDir:?}"/*
+        	sudo rm -rf "''${currentBackupDir:?}"/*
         fi
 
         while IFS= read -r fileOrDir; do
