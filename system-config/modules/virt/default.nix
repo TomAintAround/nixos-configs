@@ -44,8 +44,8 @@
         mkdir -p $libvirtPath/vgabios
 
         ln -sf $systemConfig/modules/virt/qemu.bash $libvirtPath/hooks/qemu.bash
-        ln -sf $systemConfig/modules/virt/vfio-startup.bash $libvirtPath/bin/vfio-startup.sh
-        ln -sf $systemConfig/modules/virt/vfio-teardown.bash $libvirtPath/bin/vfio-teardown.sh
+        ln -sf $systemConfig/modules/virt/vfio-startup.bash $libvirtPath/bin/vfio-startup.bash
+        ln -sf $systemConfig/modules/virt/vfio-teardown.bash $libvirtPath/bin/vfio-teardown.bash
         ln -sf $systemConfig/hosts/${config.networking.hostName}/patched.rom $libvirtPath/vgabios/patched.rom
 
         chmod +x $libvirtPath/hooks/qemu.bash
