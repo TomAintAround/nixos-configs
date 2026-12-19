@@ -51,5 +51,8 @@
   openrazer.enable = true;
   openrgb.enable = true;
 
-  nixpkgs.config.cudaSupport = true;
+  nixpkgs.config = {
+    cudaSupport = true;
+    cudaCapabilities1 = ["7.5"];
+  };
 }

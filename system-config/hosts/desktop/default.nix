@@ -51,6 +51,8 @@
     ../../modules/virt
   ];
 
+  nixpkgs.config.cudaCapabilities = ["7.5"];
+
   networking = {
     hostName = "desktop";
     firewall = let
