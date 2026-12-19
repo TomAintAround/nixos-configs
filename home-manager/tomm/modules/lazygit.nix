@@ -9,9 +9,9 @@
         filterMode = "fuzzy";
       };
       git = {
-        pagers = [
+        diffRenderers = [
           {
-            pager = "${pkgs.delta}/bin/delta --paging=never --features \"catppuccin-mocha\" --line-numbers --navigate --true-color=always";
+            command = "${pkgs.delta}/bin/delta --paging=never --features \"catppuccin-mocha\" --line-numbers --navigate --true-color=always";
           }
         ];
         log.showWholeGraph = true;

@@ -19,6 +19,7 @@
   wayland.windowManager.hyprland = {
     enable = true;
     configType = "hyprlang";
+    systemd.enable = false;
 
     settings = {
       env = [
@@ -135,6 +136,8 @@
       ecosystem.no_donation_nag = true;
 
       master.mfact = 0.5;
+
+      debug.disable_logs = false;
 
       bind =
         [
