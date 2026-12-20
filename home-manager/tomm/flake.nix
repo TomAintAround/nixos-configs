@@ -63,7 +63,7 @@
             updatedPackages = [
               "ollama"
               "opencode"
-              "stremio-nix-shell"
+              "stremio-linux-shell"
             ];
           in
             builtins.listToAttrs (
