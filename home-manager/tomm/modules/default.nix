@@ -193,7 +193,7 @@
 
     ssh = {
       enable = true;
-      
+
       enableDefaultConfig = false;
       settings."github.com" = {
         Hostname = "github.com";
