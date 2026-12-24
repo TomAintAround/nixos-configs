@@ -105,6 +105,7 @@
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs",
         "sops-nix": "sops-nix",
+        "stremio": "stremio",
         "upToDate": "upToDate"
       }
     },
@@ -125,6 +126,22 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
+        "type": "github"
+      }
+    },
+    "stremio": {
+      "locked": {
+        "lastModified": 1790031142,
+        "narHash": "sha256-Cykwn0js3LhgV3xehCbLUWwHrUJfRY4n11iZ8VHwfsg=",
+        "owner": "NixOs",
+        "repo": "nixpkgs",
+        "rev": "b2433d29596bc700a008ba0c70aa1659e7595b0c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOs",
+        "repo": "nixpkgs",
+        "rev": "b2433d29596bc700a008ba0c70aa1659e7595b0c",
         "type": "github"
       }
     },

@@ -7,6 +7,8 @@
     # TODO: remove this when not needed
     upToDate.url = "github:NixOs/nixpkgs/nixos-unstable";
 
+    stremio.url = "github:NixOs/nixpkgs/b2433d29596bc700a008ba0c70aa1659e7595b0c";
+
     # TODO: remove this when not needed
     helium = {
       url = "github:oxcl/nix-flake-helium-browser";
@@ -42,6 +44,7 @@
   outputs = {
     nixpkgs,
     upToDate,
+    stremio,
     home-manager,
     ...
   } @ inputs: let
@@ -63,7 +66,6 @@
             updatedPackages = [
               "ollama"
               "opencode"
-              "stremio-linux-shell"
             ];
           in
             builtins.listToAttrs (
@@ -75,11 +77,17 @@
               )
               updatedPackages
             )
+            // {inherit (stremioPkgs) stremio-linux-shell;}
         )
       ];
     };
 
     pkgsUpToDate = import upToDate {
+      inherit system;
+      config.allowUnfree = true;
+    };
+
+    stremioPkgs = import stremio {
       inherit system;
       config.allowUnfree = true;
     };
