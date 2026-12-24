@@ -99,38 +99,56 @@
         #!/usr/bin/env bash
         set -euo pipefail
 
-        backupLocation="${config.home.homeDirectory}/Backup"
-        lastBackupDir="$backupLocation/lastBackup"
-        currentBackupDir="$backupLocation/currentBackup"
-        backupList="$backupLocation/toBackup.txt"
-        mkdir -p "$lastBackupDir" "$currentBackupDir"
+        backupDir="${config.home.homeDirectory}/Backup"
+        list="$backupDir/toBackup.txt"
+        current="$backupDir/currentBackup.tar.zst"
+        last="$backupDir/lastBackup.tar.zst"
+        tmp="$backupDir/.new.tar.zst"
 
-        copyFiles() {
-          src="$1"
-          dest="$2"
-          mkdir -p "$dest"
-          sudo ${pkgs.rsync}/bin/rsync -a --update "$src" "$dest/"
-        }
-
-        if [[ "''${1:-}" != "dontMove" ]]; then
-          sudo rm -rf "''${lastBackupDir:?}"/*
-          if [ "$(ls -A "$currentBackupDir")" ]; then
-            sudo mv "$currentBackupDir"/* "$lastBackupDir"
+        # Creating paths and ignoring non-existent ones
+        paths=()
+        while IFS= read -r p || [[ -n "$p" ]]; do
+          [[ -z "$p" || "$p" == \#* ]] && continue
+          [[ "$p" == /* ]] || { echo "Path not absolute: $p" >&2; exit 1; }
+          if sudo test -e "$p" || sudo test -L "$p"; then
+            paths+=("''${p#/}")
           fi
-        else
-        	sudo rm -rf "''${currentBackupDir:?}"/*
+        done < "$list"
+
+        (( ''${#paths[@]} )) || { echo "Empty list" >&2; exit 1; }
+
+        # Getting parent directories (to handle ownership later)
+        mapfile -t parents < <(
+          for p in "''${paths[@]}"; do
+            while p=$(dirname "$p"); [[ "$p" != . ]]; do
+              echo "$p"
+            done
+          done | sort -u
+        )
+
+        trap 'rm -f "$tmp"' EXIT
+
+        # Compressing files and handling ownership
+        rc=0
+        sudo tar --zstd -cf "$tmp" -C / \
+          --no-recursion "''${parents[@]}" \
+          --recursion "''${paths[@]}" || rc=$?
+        (( rc <= 1 )) || exit "$rc"
+
+        sudo chown --reference="$backupDir" "$tmp"
+        mode=$(stat -c %a "$backupDir")
+        sudo chmod "$(printf '%o' $(( 8#$mode & 8#666 )))" "$tmp"
+
+        tar --zstd -tf "$tmp" > /dev/null
+
+        # Moving old backup (unless asked otherwise)
+        if [[ "''${1:-}" != "--dontMove" && -f "$current" ]]; then
+          mv -f "$current" "$last"
         fi
+        # Saving backup
+        mv -f "$tmp" "$current"
 
-        while IFS= read -r fileOrDir; do
-          [[ -z "$fileOrDir" || "$fileOrDir" =~ ^# ]] && continue
-
-          parentDirs=$(dirname "$fileOrDir")
-          backupDest="$currentBackupDir$parentDirs"
-          copyFiles "$fileOrDir" "$backupDest" &
-        done < "$backupList"
-        wait
-
-        echo "Backup complete."
+        echo "Backup complete"
       '';
     };
 
@@ -195,7 +213,7 @@
       '';
     };
 
-    ".local/bin/backupToDrive" = {
+    ".local/bin/backupToDest" = {
       executable = true;
       text = ''
         #!/usr/bin/env bash
@@ -204,14 +222,10 @@
         	exit 1
         fi
 
-        backupDrive="$1"
+        backupDest="$1"
 
-        while read -r fileOrDir; do
-        	parentDir=$(dirname "$fileOrDir")
-        	backupDir="$backupDrive""$parentDir"
-        	mkdir -p "$backupDir"
-        	sudo ${pkgs.rsync}/bin/rsync -a --update "$HOME"/Backup/currentBackup"$fileOrDir" "$backupDir/" &
-        done < "$HOME/Backup/toBackup.txt"
+        sudo rm -rI "$backupDest"
+        sudo ${pkgs.rsync}/bin/rsync -aHAX --update ${config.home.homeDirectory}/Backup/*.tar.zst "$backupDest/" &
         wait
       '';
     };
