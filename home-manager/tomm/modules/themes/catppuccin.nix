@@ -7,6 +7,14 @@
 }: let
   accent = "sky";
   flavor = "mocha";
+
+  gtkPkg = pkgs.catppuccin-gtk.override {
+    accents = [accent];
+    variant = flavor;
+  };
+  gtkIconsPkg = pkgs.catppuccin-papirus-folders.override {
+    inherit accent flavor;
+  };
 in {
   imports = [
     inputs.catppuccin.homeModules.catppuccin
@@ -15,10 +23,7 @@ in {
   gtk = {
     theme = {
       name = "catppuccin-${flavor}-${accent}-standard";
-      package = pkgs.catppuccin-gtk.override {
-        accents = [accent];
-        variant = flavor;
-      };
+      package = gtkPkg;
     };
   };
 
@@ -220,16 +225,7 @@ in {
 
     # Because there's an override in catppuccin-gtk,
     # it's more difficult to get the path
-    themePath=$(run nix-instantiate --eval --expr '
-    let
-    	pkgs = import <nixpkgs> {};
-    	myGtk = pkgs.catppuccin-gtk.override (old: {
-    		accents = [ "${accent}" ];
-    		variant = "${flavor}";
-    	});
-    in
-    	myGtk.outPath
-    ' | run sed 's/\"//g')/share/themes/${config.gtk.theme.name}
+    themePath=${gtkPkg}/share/themes/${config.gtk.theme.name}
 
     newThemePath="$themeDir"/${config.gtk.theme.name}
 
@@ -247,16 +243,7 @@ in {
     	copy "$themePath" "$themeDir" "$newThemePath"
     fi
 
-    iconPath=$(run nix-instantiate --eval --expr '
-    let
-    	pkgs = import <nixpkgs> {};
-    	myIcon = pkgs.catppuccin-papirus-folders.override (old: {
-    		accent = "${accent}";
-    		flavor = "${flavor}";
-    	});
-    in
-    	myIcon.outPath
-    ' | run sed 's/\"//g')/share/icons/Papirus
+    iconPath=${gtkIconsPkg}/share/icons/Papirus
 
     newIconPath="$iconDir"/Papirus
 
