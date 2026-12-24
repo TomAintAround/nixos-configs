@@ -125,6 +125,7 @@
       wireguard-tools
       wget
       zip
+      zstd
     ];
   };
 
